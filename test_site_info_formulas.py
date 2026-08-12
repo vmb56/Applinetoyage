@@ -1,0 +1,43 @@
+import importlib.util
+import pandas as pd
+import unittest
+
+spec = importlib.util.spec_from_file_location("appmod", "d:/Applinetoyage/app.py")
+app = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(app)
+
+
+class SiteInfoFormulaTests(unittest.TestCase):
+    def test_build_site_info_formulas_uses_site_id_column(self):
+        site_info_df = pd.DataFrame(
+            {
+                "Site ID*": ["SITE001", "SITE002"],
+                "Site Name*": ["Alpha", "Beta"],
+                "Region(Site)*": ["North", "South"],
+            }
+        )
+        output_df = pd.DataFrame(
+            {
+                "Site ID": ["SITE001", "SITE002"],
+                "Site Name": ["", ""],
+                "Region": ["", ""],
+            }
+        )
+
+        result = app.build_site_info_formulas(output_df, site_info_df, output_columns=["Site ID", "Site Name", "Region"])
+
+        self.assertIn("VLOOKUP($A$2", result.loc[0, "Site Name"])
+        self.assertIn("VLOOKUP($A$3", result.loc[1, "Site Name"])
+        self.assertIn("VLOOKUP($A$2", result.loc[0, "Region"])
+        self.assertIn("VLOOKUP($A$3", result.loc[1, "Region"])
+
+    def test_strip_nce_suffix_tokens_removes_eband_and_ne(self):
+        self.assertEqual(app.strip_nce_suffix_tokens("SITE001_NE1"), "SITE001")
+        self.assertEqual(app.strip_nce_suffix_tokens("SITE001_EBAND2"), "SITE001")
+        self.assertEqual(app.strip_nce_suffix_tokens("SITE001__NE2"), "SITE001")
+        self.assertEqual(app.strip_nce_suffix_tokens("SITE001_EBAND"), "SITE001")
+        self.assertEqual(app.strip_nce_suffix_tokens("SITE001_NE"), "SITE001")
+
+
+if __name__ == "__main__":
+    unittest.main()
