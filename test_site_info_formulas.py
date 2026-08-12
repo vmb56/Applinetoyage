@@ -42,6 +42,20 @@ class SiteInfoFormulaTests(unittest.TestCase):
         self.assertEqual(app.normalize_site_id("Ci02744"), "CI02744")
         self.assertEqual(app.normalize_site_id(" ci02744 "), "CI02744")
 
+    def test_nce_output_keeps_original_alarm_source_value(self):
+        rows = app.build_output_rows_for_nce(
+            ["CI02744_NE1", "CI02744_EBAND2"],
+            {"CI02744": "Site A"},
+            {"CI02744": "North"},
+            domain_category="Data",
+        )
+        self.assertEqual(rows[0]["EMS Device ID*"], "CI02744_NE1")
+        self.assertEqual(rows[0]["Device Name*"], "CI02744_NE1")
+        self.assertEqual(rows[0]["Device Name in EMS*"], "CI02744_NE1")
+        self.assertEqual(rows[1]["EMS Device ID*"], "CI02744_EBAND2")
+        self.assertEqual(rows[1]["Device Name*"], "CI02744_EBAND2")
+        self.assertEqual(rows[1]["Device Name in EMS*"], "CI02744_EBAND2")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -255,15 +255,16 @@ def partition_by_domain(df_source: pd.DataFrame, alarm_col: str) -> tuple[dict[s
     unknown_domains: list[str] = []
 
     for _, row in df_source.iterrows():
-        alarm_value = strip_nce_suffix_tokens(str(row[alarm_col]).strip())
-        if not nce_alarm_filter(alarm_value):
+        raw_alarm_value = str(row[alarm_col]).strip()
+        normalized_alarm_value = strip_nce_suffix_tokens(raw_alarm_value)
+        if not nce_alarm_filter(normalized_alarm_value):
             continue
 
         raw_domain = str(row[domain_col]).strip()
         category = normalize_nce_domain_value(raw_domain)
-        if category and alarm_value not in seen[category]:
-            categories[category].append(alarm_value)
-            seen[category].add(alarm_value)
+        if category and normalized_alarm_value not in seen[category]:
+            categories[category].append(raw_alarm_value)
+            seen[category].add(normalized_alarm_value)
         elif raw_domain and raw_domain not in unknown_domains:
             unknown_domains.append(raw_domain)
 
