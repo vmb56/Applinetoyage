@@ -38,6 +38,10 @@ class SiteInfoFormulaTests(unittest.TestCase):
         self.assertEqual(app.strip_nce_suffix_tokens("SITE001_EBAND"), "SITE001")
         self.assertEqual(app.strip_nce_suffix_tokens("SITE001_NE"), "SITE001")
 
+    def test_site_id_is_normalized_to_uppercase(self):
+        self.assertEqual(app.normalize_site_id("Ci02744"), "CI02744")
+        self.assertEqual(app.normalize_site_id(" ci02744 "), "CI02744")
+
 
 if __name__ == "__main__":
     unittest.main()

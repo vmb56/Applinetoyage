@@ -195,11 +195,17 @@ def extract_gsm_alarms(df_source: pd.DataFrame, alarm_col: str) -> dict[str, lis
     return alarms_by_norm
 
 
+def normalize_site_id(value: str | None) -> str:
+    if value is None:
+        return ''
+    return str(value).strip().upper()
+
+
 def strip_nce_suffix_tokens(alarm: str) -> str:
     if not alarm or not isinstance(alarm, str):
         return alarm
 
-    cleaned = alarm.strip()
+    cleaned = normalize_site_id(alarm)
     if not cleaned:
         return cleaned
 
@@ -273,6 +279,7 @@ def extract_site_info_for_nce(alarm: str, site_name_map: dict[str, str], site_re
         return site_id, site_name, region
 
     normalized_alarm = strip_nce_suffix_tokens(alarm).strip()
+    normalized_alarm = normalize_site_id(normalized_alarm)
     parts = [part for part in normalized_alarm.split('_') if part]
 
     if parts:
