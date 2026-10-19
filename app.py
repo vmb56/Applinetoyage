@@ -5,6 +5,7 @@ import io
 import re
 import warnings
 
+
 st.set_page_config(page_title="Nettoyage et Traitement Alarmes Source", page_icon="🚀", layout="wide", initial_sidebar_state="collapsed")
 
 
