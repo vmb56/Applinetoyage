@@ -50,6 +50,7 @@ class SiteInfoFormulaTests(unittest.TestCase):
             {"CI02744": "North"},
             domain_category="Data",
         )
+        
         self.assertEqual(rows[0]["EMS Device ID*"], "CI02744_NE1")
         self.assertEqual(rows[0]["Device Name*"], "CI02744_NE1")
         self.assertEqual(rows[0]["Device Name in EMS*"], "CI02744_NE1")

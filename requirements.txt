@@ -1,2 +1,2 @@
-Requirement already satisfied: streamlit in C:\Users\bwx1533855\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (1.60.0)
-Requirement already satisfied: pandas in C:\Users\bwx1533855\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (3.0.5)
+streamlit
+ pandas 
